@@ -1,0 +1,14 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  background: #1b3350;
+  color: #fff;
+}
+.brand { color: #fff; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 1.2rem; }
+nav a { color: #dce6f2; text-decoration: none; }
+nav a.active, nav a:hover { color: #fff; text-decoration: underline; }
+nav a.btn, nav a.btn:hover { color: #1b3350; text-decoration: none; }
+.user { color: #9fb7d3; }

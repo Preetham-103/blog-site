@@ -1,0 +1,5 @@
+.search { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+.search .form-group { flex: 1; min-width: 200px; margin-bottom: 0; }
+.actions { margin-bottom: 0; }
+h3 a { color: #1b3350; text-decoration: none; }
+h3 a:hover { text-decoration: underline; }

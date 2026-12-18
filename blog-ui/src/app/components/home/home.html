@@ -1,0 +1,13 @@
+<section class="hero">
+  <h1>Welcome to Blog Site</h1>
+  <p>Read articles from the community, share your own, and join the conversation with likes and comments.</p>
+  <div class="row center">
+    <a routerLink="/blogs" class="btn">Explore Articles</a>
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/login" class="btn btn-light">Login</a>
+      <a routerLink="/register" class="btn btn-light">Register</a>
+    } @else {
+      <a routerLink="/create-blog" class="btn btn-light">Write a Blog</a>
+    }
+  </div>
+</section>

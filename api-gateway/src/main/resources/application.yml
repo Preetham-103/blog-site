@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # CORS: allow the Angular dev server (a different origin) to call the gateway.
+          # CORS is configured only here, so the services never add duplicate CORS headers.
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins:
+                  - http://localhost:4200
+                allowed-methods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowed-headers:
+                  - "*"
+                max-age: 3600
+
+          routes:
+            - id: user-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/auth/**
+
+            - id: blog-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/blogs/**
+
+            - id: engagement-service
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/likes/**,/api/comments/**,/api/notifications/**

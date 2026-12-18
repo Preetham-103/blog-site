@@ -1,0 +1,31 @@
+<div class="row" style="justify-content: space-between">
+  <h1>My Blogs</h1>
+  <a routerLink="/create-blog" class="btn">Write a new blog</a>
+</div>
+
+@if (errorMessage) {
+  <div class="alert alert-error">{{ errorMessage }}</div>
+}
+@if (successMessage) {
+  <div class="alert alert-success">{{ successMessage }}</div>
+}
+
+@if (loading) {
+  <p class="empty">Loading...</p>
+} @else {
+  @for (blog of blogs; track blog.blogId) {
+    <article class="card">
+      <h3><a [routerLink]="['/blogs', blog.blogId]">{{ blog.blogName }}</a></h3>
+      <div class="row meta">
+        <span class="tag">{{ blog.category }}</span>
+        <span>{{ blog.createdAt | date: 'medium' }}</span>
+      </div>
+      <div class="row" style="margin-top: 0.75rem">
+        <a [routerLink]="['/blogs', blog.blogId]" class="btn btn-light btn-small">View</a>
+        <button type="button" class="btn btn-danger btn-small" (click)="deleteBlog(blog)">Delete</button>
+      </div>
+    </article>
+  } @empty {
+    <p class="empty">You haven't written any blogs yet.</p>
+  }
+}

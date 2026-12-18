@@ -1,0 +1,9 @@
+.hero {
+  text-align: center;
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 4rem 2rem;
+}
+.hero p { color: #52606d; font-size: 1.1rem; margin-bottom: 2rem; }
+.center { justify-content: center; }

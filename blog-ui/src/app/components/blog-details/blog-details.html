@@ -1,0 +1,68 @@
+<a routerLink="/blogs">&larr; Back to articles</a>
+
+@if (errorMessage) {
+  <div class="alert alert-error">{{ errorMessage }}</div>
+}
+
+@if (loading) {
+  <p class="empty">Loading...</p>
+} @else if (blog) {
+  <article class="card">
+    <h1>{{ blog.blogName }}</h1>
+    <div class="row meta">
+      <span class="tag">{{ blog.category }}</span>
+      <span>by {{ blog.authorName || ('User #' + blog.userId) }}</span>
+      <span>{{ blog.createdAt | date: 'medium' }}</span>
+    </div>
+    <div class="article">{{ blog.article }}</div>
+
+    <div class="row likes">
+      @if (auth.isLoggedIn()) {
+        <button type="button" class="btn" [class.btn-light]="likedByUser" (click)="toggleLike()">
+          {{ likedByUser ? 'Unlike' : 'Like' }}
+        </button>
+      }
+      <span>{{ likeCount }} {{ likeCount === 1 ? 'like' : 'likes' }}</span>
+    </div>
+  </article>
+
+  <section class="card">
+    <h2>Comments ({{ comments.length }})</h2>
+
+    @for (comment of comments; track comment.commentId) {
+      <div class="comment">
+        <div class="row meta">
+          <strong>{{ comment.authorName || ('User #' + comment.authorId) }}</strong>
+          <span>{{ comment.timestamp | date: 'medium' }}</span>
+        </div>
+
+        @if (editingCommentId === comment.commentId) {
+          <textarea rows="3" [(ngModel)]="editContent" name="editContent"></textarea>
+          <div class="row">
+            <button type="button" class="btn btn-small" (click)="saveEdit(comment)" [disabled]="!editContent.trim()">Save</button>
+            <button type="button" class="btn btn-light btn-small" (click)="cancelEdit()">Cancel</button>
+          </div>
+        } @else {
+          <p>{{ comment.content }}</p>
+          @if (comment.authorId === auth.getUserId()) {
+            <div class="row">
+              <button type="button" class="btn btn-light btn-small" (click)="startEdit(comment)">Edit</button>
+              <button type="button" class="btn btn-danger btn-small" (click)="deleteComment(comment)">Delete</button>
+            </div>
+          }
+        }
+      </div>
+    } @empty {
+      <p class="meta">No comments yet.</p>
+    }
+
+    @if (auth.isLoggedIn()) {
+      <form class="new-comment" (ngSubmit)="addComment()">
+        <textarea rows="3" name="newComment" [(ngModel)]="newComment" placeholder="Write a comment..."></textarea>
+        <button type="submit" class="btn" [disabled]="!newComment.trim()">Post comment</button>
+      </form>
+    } @else {
+      <p class="meta"><a routerLink="/login">Log in</a> to like and comment.</p>
+    }
+  </section>
+}

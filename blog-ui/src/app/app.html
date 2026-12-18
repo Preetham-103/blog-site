@@ -1,0 +1,19 @@
+<header class="navbar">
+  <a routerLink="/" class="brand">Blog Site</a>
+  <nav>
+    <a routerLink="/blogs" routerLinkActive="active">Explore</a>
+    @if (auth.getUser(); as user) {
+      <a routerLink="/create-blog" routerLinkActive="active">Write</a>
+      <a routerLink="/my-blogs" routerLinkActive="active">My Blogs</a>
+      <span class="user">Hi, {{ user.username }}</span>
+      <button type="button" class="btn btn-light" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/register" class="btn btn-light">Register</a>
+    }
+  </nav>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
